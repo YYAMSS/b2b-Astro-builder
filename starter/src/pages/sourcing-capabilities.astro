@@ -1,0 +1,65 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { fact } from '../lib/company';
+
+const brand = fact('company.brand_name');
+---
+
+<SiteLayout
+  title={`Sourcing Capabilities & Multi-SKU Consolidation | ${brand}`}
+  description={`How ${brand} coordinates audited partner factories, mixed-SKU MOQ orders, custom export packaging, and FOB/CIF/DDP logistics for overseas buyers.`}
+>
+  <section class="mx-auto max-w-5xl px-4 py-12 sm:px-6 space-y-10">
+    <div class="space-y-3">
+      <p class="font-mono text-xs uppercase tracking-wider text-brand">Export Trading &amp; Supply Chain</p>
+      <h1 class="text-3xl font-bold text-ink sm:text-4xl">Sourcing Capabilities &amp; Consolidation</h1>
+      <p class="text-base leading-relaxed text-ink-muted">
+        {brand} operates as an export sourcing specialist working with {fact('sourcing.partner_network')}. Rather than
+        forcing multi-SKU projects through a single rigid mill, we match each component type to the right audited
+        partner and consolidate fulfillment under one quality gate.
+      </p>
+    </div>
+
+    <div class="grid gap-6 md:grid-cols-2">
+      <div class="rounded-lg border border-border bg-surface p-6 space-y-2">
+        <h2 class="text-lg font-bold text-ink">1. Vetted Partner-Factory Network</h2>
+        <p class="text-sm text-ink-muted">
+          Cold-forged fasteners, precision-turned studs, and investment-cast rigging hardware require distinct production
+          equipment. We audit partner capabilities, material traceability, and lead-time reliability before allocating
+          your order.
+        </p>
+      </div>
+      <div class="rounded-lg border border-border bg-surface p-6 space-y-2">
+        <h2 class="text-lg font-bold text-ink">2. Flexible Mixed-SKU Consolidation</h2>
+        <p class="text-sm text-ink-muted">
+          {fact('sourcing.consolidation')}. Combine fasteners, washers, shackles, and custom-packed kits into a single
+          container with one invoice and packing list.
+        </p>
+      </div>
+      <div class="rounded-lg border border-border bg-surface p-6 space-y-2">
+        <h2 class="text-lg font-bold text-ink">3. Private-Label &amp; Export Packaging</h2>
+        <p class="text-sm text-ink-muted">
+          We coordinate custom inner boxes, EAN/UPC barcodes, bilingual safety labels, moisture-barrier liners, and
+          ISPM-15 fumigated export pallets tailored to distributor or retail requirements.
+        </p>
+      </div>
+      <div class="rounded-lg border border-border bg-surface p-6 space-y-2">
+        <h2 class="text-lg font-bold text-ink">4. End-to-End Export Fulfillment</h2>
+        <p class="text-sm text-ink-muted">
+          Supported Incoterms: {fact('commercial.incoterms')}. We prepare commercial invoices, packing lists, certificates
+          of origin, and partner compliance test reports for smooth destination customs clearance.
+        </p>
+      </div>
+    </div>
+
+    <div class="rounded-lg border border-border bg-surface-alt p-6 flex flex-wrap items-center justify-between gap-4">
+      <div>
+        <p class="font-semibold text-ink">Share your multi-item sourcing BOM</p>
+        <p class="text-xs text-ink-muted">Attach Excel, PDF, or CAD drawings for a consolidated quotation.</p>
+      </div>
+      <a href="/contact/" data-rfq-cta class="rounded bg-brand px-5 py-2.5 text-sm font-semibold text-brand-contrast hover:bg-brand-hover">
+        Send Sourcing List
+      </a>
+    </div>
+  </section>
+</SiteLayout>

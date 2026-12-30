@@ -1,0 +1,26 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { fact } from '../lib/company';
+
+const brand = fact('company.brand_name');
+const legal = fact('company.legal_name', brand);
+---
+
+<SiteLayout
+  title={`Terms of Use | ${brand}`}
+  description={`Website terms of use, specification notices, and commercial quotation boundaries for ${legal}.`}
+>
+  <section class="mx-auto max-w-4xl px-4 py-12 sm:px-6 space-y-6 text-sm leading-relaxed text-ink-muted">
+    <h1 class="text-3xl font-bold text-ink">Terms of Use</h1>
+    <p>
+      Information published on this website by {legal} is provided for preliminary B2B product evaluation and sourcing
+      inquiries. Final unit pricing, tolerances, lead times, inspection criteria, and Incoterms are governed solely by
+      signed proforma invoices or sales contracts.
+    </p>
+    <h2 class="text-lg font-bold text-ink">Specification Verification</h2>
+    <p>
+      Buyers should verify final dimensional drawings, material certificates, and destination compliance requirements
+      during formal quotation and pre-production sample approval.
+    </p>
+  </section>
+</SiteLayout>

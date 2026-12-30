@@ -1,0 +1,2 @@
+old_url,new_url,http_status,notes
+/old-product-page.html,/products/stainless-fasteners/din-933-316-hex-bolt/,301,Only fill if migrating an already-indexed domain

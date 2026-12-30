@@ -1,0 +1,77 @@
+{
+  "business_model": "trading",
+  "facts": {
+    "company.brand_name": {
+      "value": "NorthPort Industrial Supply",
+      "display": "NorthPort Industrial Supply",
+      "status": "client_confirmed",
+      "source": "starter brand profile"
+    },
+    "company.legal_name": {
+      "value": "NorthPort Export Trading Co., Ltd.",
+      "display": "NorthPort Export Trading Co., Ltd.",
+      "status": "client_confirmed",
+      "source": "starter registration"
+    },
+    "company.positioning": {
+      "value": "Export trading and multi-SKU sourcing specialist supplying stainless fasteners and marine rigging hardware from audited partner factories with pre-shipment AQL 2.5 inspection",
+      "display": "Export trading and multi-SKU sourcing specialist supplying stainless fasteners and marine rigging hardware from audited partner factories with pre-shipment AQL 2.5 inspection",
+      "status": "client_confirmed",
+      "source": "starter profile"
+    },
+    "company.location": {
+      "value": "Ningbo, China",
+      "display": "Ningbo, China",
+      "status": "client_confirmed",
+      "source": "office location"
+    },
+    "contact.sales_email": {
+      "value": "sales@northport-supply.com",
+      "display": "sales@northport-supply.com",
+      "status": "client_confirmed",
+      "source": "branded mailbox"
+    },
+    "contact.response_sla": {
+      "value": "24 business hours",
+      "display": "24 business hours",
+      "status": "client_confirmed",
+      "source": "sales SLA"
+    },
+    "sourcing.partner_network": {
+      "value": "Audited specialist partner factories for cold-forged fasteners and investment-cast rigging",
+      "display": "Audited specialist partner factories",
+      "status": "client_confirmed",
+      "source": "sourcing ops"
+    },
+    "sourcing.consolidation": {
+      "value": "Multi-SKU LCL and FCL container consolidation with unified packing lists and export docs",
+      "display": "Multi-SKU LCL/FCL consolidation",
+      "status": "client_confirmed",
+      "source": "logistics ops"
+    },
+    "commercial.incoterms": {
+      "value": "FOB, CIF, DAP, DDP",
+      "display": "FOB / CIF / DAP / DDP",
+      "status": "client_confirmed",
+      "source": "export policy"
+    },
+    "commercial.moq": {
+      "value": "Flexible mixed-SKU trial orders supported",
+      "display": "Flexible mixed-SKU MOQ",
+      "status": "client_confirmed",
+      "source": "commercial policy"
+    },
+    "qc.inspection_standard": {
+      "value": "Pre-shipment inspection to ANSI/ASQ Z1.4 AQL 2.5 (major) and 4.0 (minor)",
+      "display": "AQL 2.5 pre-shipment inspection",
+      "status": "client_confirmed",
+      "source": "QC manual"
+    },
+    "qc.third_party_testing": {
+      "value": "SGS, TUV, and Intertek chemical composition and salt-spray testing on request",
+      "display": "SGS / TUV / Intertek testing on request",
+      "status": "client_confirmed",
+      "source": "QC policy"
+    }
+  }
+}

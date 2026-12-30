@@ -1,0 +1,5 @@
+section,item,target_url,total_pages,indexed_pages,coverage_pct,primary_rank,gsc_impressions_30d,ctr_pct,status_or_action
+keyword_map,"stainless steel hex bolts wholesale",/products/stainless-fasteners/,1,0,0%,unranked,0,0%,Submit sitemap and build 2 supporting guides
+keyword_map,"304 vs 316 stainless steel fasteners",/guides/304-vs-316-stainless-fasteners/,1,0,0%,unranked,0,0%,Link from product detail and category pages
+channel_coverage,"Product Detail Pages",/products/*/*/,2,0,0%,,,Check GSC Pages report at week 2; verify zero orphan pages
+channel_coverage,"Procurement Guides",/guides/*/,2,0,0%,,,Verify internal anchor links back to target category

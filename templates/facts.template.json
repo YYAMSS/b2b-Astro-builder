@@ -1,0 +1,97 @@
+{
+  "business_model": "trading",
+  "notes": "Default schema for an export trading company / sourcing partner. Mark unknown items 'pending' — only 'verified' and 'client_confirmed' items are exported to src/data/company.json.",
+  "facts": {
+    "company.brand_name": {
+      "value": "NorthPort Industrial Supply",
+      "display": "NorthPort Industrial Supply",
+      "status": "client_confirmed",
+      "source": "owner intake"
+    },
+    "company.legal_name": {
+      "value": "NorthPort Export Trading Co., Ltd.",
+      "display": "NorthPort Export Trading Co., Ltd.",
+      "status": "client_confirmed",
+      "source": "business registration"
+    },
+    "company.positioning": {
+      "value": "Export trading & multi-SKU sourcing specialist supplying industrial components from vetted partner factories with pre-shipment AQL inspection",
+      "display": "Export trading & multi-SKU sourcing specialist supplying industrial components from vetted partner factories with pre-shipment AQL inspection",
+      "status": "client_confirmed",
+      "source": "owner intake"
+    },
+    "company.location": {
+      "value": "Ningbo, China",
+      "display": "Ningbo, China",
+      "status": "client_confirmed",
+      "source": "office address"
+    },
+    "contact.sales_email": {
+      "value": "sales@northport-supply.com",
+      "display": "sales@northport-supply.com",
+      "status": "client_confirmed",
+      "source": "domain mailbox"
+    },
+    "contact.response_sla": {
+      "value": "Within 24 business hours",
+      "display": "24 business hours",
+      "status": "client_confirmed",
+      "source": "sales ops SLA"
+    },
+    "sourcing.partner_network": {
+      "value": "Audited specialist partner factories across Yangtze River Delta and Pearl River Delta",
+      "display": "Audited specialist partner factories",
+      "status": "client_confirmed",
+      "source": "sourcing ops"
+    },
+    "sourcing.consolidation": {
+      "value": "Multi-SKU LCL and FCL container consolidation with unified packing list and inspection",
+      "display": "Multi-SKU LCL/FCL consolidation",
+      "status": "client_confirmed",
+      "source": "logistics ops"
+    },
+    "commercial.incoterms": {
+      "value": "FOB, CIF, DAP, DDP",
+      "display": "FOB / CIF / DAP / DDP",
+      "status": "client_confirmed",
+      "source": "export ops"
+    },
+    "commercial.moq": {
+      "value": "Flexible mixed-SKU trial orders supported",
+      "display": "Flexible mixed-SKU MOQ",
+      "status": "client_confirmed",
+      "source": "commercial policy"
+    },
+    "qc.inspection_standard": {
+      "value": "Pre-shipment inspection to ANSI/ASQ Z1.4 AQL 2.5 (major) / 4.0 (minor)",
+      "display": "AQL 2.5 pre-shipment inspection",
+      "status": "client_confirmed",
+      "source": "QC checklist"
+    },
+    "qc.third_party_testing": {
+      "value": "SGS / TUV / Intertek third-party test coordination on request",
+      "display": "SGS / TUV / Intertek testing on request",
+      "status": "client_confirmed",
+      "source": "QC policy"
+    },
+    "proof.export_markets": {
+      "value": "",
+      "display": "",
+      "status": "pending",
+      "source": "awaiting verified export countries list"
+    },
+    "proof.partner_certs": {
+      "value": "",
+      "display": "",
+      "status": "pending",
+      "source": "awaiting partner test report numbers & expiry dates",
+      "expires_at": ""
+    },
+    "identity.same_as": {
+      "value": [],
+      "display": "",
+      "status": "pending",
+      "source": "LinkedIn / directory URLs"
+    }
+  }
+}

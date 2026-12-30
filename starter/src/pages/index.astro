@@ -1,0 +1,240 @@
+---
+import { getCollection } from 'astro:content';
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { fact } from '../lib/company';
+
+const brand = fact('company.brand_name');
+const categories = (await getCollection('categories')).sort((a, b) => a.data.order - b.data.order);
+const products = (await getCollection('products')).sort((a, b) => a.data.order - b.data.order);
+const guides = await getCollection('guides');
+---
+
+<SiteLayout
+  title={`${brand} | Export Stainless Fasteners & Rigging Sourcing`}
+  description={`${brand} is an export trading and multi-SKU sourcing specialist supplying stainless fasteners and marine rigging hardware with AQL 2.5 pre-shipment inspection.`}
+>
+  {/* Section 1: Asymmetric Hero */}
+  <section data-composition="hero-asymmetric-split" class="border-b border-border bg-surface py-14 sm:py-20">
+    <div class="mx-auto grid max-w-6xl gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:items-center">
+      <div class="space-y-5 lg:col-span-7">
+        <p class="font-mono text-xs uppercase tracking-wider text-brand">
+          B2B Export Sourcing &amp; Multi-SKU Consolidation
+        </p>
+        <h1 class="text-3xl font-bold leading-tight text-ink sm:text-5xl">
+          Multi-SKU Stainless Fasteners &amp; Marine Rigging Sourcing
+        </h1>
+        <p class="max-w-2xl text-base leading-relaxed text-ink-muted">
+          {brand} consolidates DIN and ISO stainless steel fasteners and marine rigging hardware from audited partner
+          factories, backed by {fact('qc.inspection_standard')} and {fact('commercial.incoterms')} export fulfillment.
+        </p>
+        <div class="flex flex-wrap gap-3 pt-2">
+          <a
+            href="/contact/"
+            data-rfq-cta
+            class="rounded bg-brand px-6 py-3 text-sm font-semibold text-brand-contrast hover:bg-brand-hover"
+          >
+            Send BOM or Drawing for Quote
+          </a>
+          <a
+            href="/products/"
+            class="rounded border border-border bg-bg px-6 py-3 text-sm font-semibold text-ink hover:bg-surface-alt"
+          >
+            Browse Product Categories
+          </a>
+        </div>
+      </div>
+
+      <div class="rounded-lg border border-border bg-surface-alt p-6 lg:col-span-5">
+        <p class="font-mono text-xs uppercase tracking-wider text-ink-muted">Sourcing Snapshot</p>
+        <dl class="mt-4 divide-y divide-border text-sm">
+          <div class="flex justify-between gap-4 py-3">
+            <dt class="text-ink-muted">Supply Model</dt>
+            <dd class="text-right font-semibold text-ink">{fact('sourcing.partner_network')}</dd>
+          </div>
+          <div class="flex justify-between gap-4 py-3">
+            <dt class="text-ink-muted">Order Flexibility</dt>
+            <dd class="text-right font-semibold text-ink">{fact('commercial.moq')}</dd>
+          </div>
+          <div class="flex justify-between gap-4 py-3">
+            <dt class="text-ink-muted">Inspection Standard</dt>
+            <dd class="text-right font-semibold text-ink">{fact('qc.inspection_standard')}</dd>
+          </div>
+          <div class="flex justify-between gap-4 py-3">
+            <dt class="text-ink-muted">Export Terms</dt>
+            <dd class="text-right font-semibold text-ink">{fact('commercial.incoterms')}</dd>
+          </div>
+          <div class="flex justify-between gap-4 py-3">
+            <dt class="text-ink-muted">RFQ Response</dt>
+            <dd class="text-right font-semibold text-ink">{fact('contact.response_sla')}</dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  {/* Section 2: Category Grid */}
+  <section data-composition="category-grid" class="py-14">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <h2 class="text-2xl font-bold text-ink">Core Product Categories</h2>
+          <p class="mt-1 text-sm text-ink-muted">
+            Standardized by DIN, ISO, and ANSI specifications for multi-SKU import consolidation.
+          </p>
+        </div>
+        <a href="/products/" class="text-sm font-semibold text-brand hover:underline">
+          View full catalog &rarr;
+        </a>
+      </div>
+
+      <div class="mt-8 grid gap-6 md:grid-cols-2">
+        {categories.map((cat) => (
+          <article class="flex flex-col justify-between rounded-lg border border-border bg-surface p-6">
+            <div class="space-y-2">
+              <p class="font-mono text-xs text-brand">{cat.data.standardRange}</p>
+              <h3 class="text-xl font-bold text-ink">
+                <a href={`/products/${cat.data.slug}/`} class="hover:text-brand">
+                  {cat.data.title}
+                </a>
+              </h3>
+              <p class="text-sm leading-relaxed text-ink-muted">{cat.data.description}</p>
+              <p class="text-xs font-medium text-ink">MOQ: {cat.data.moqSummary}</p>
+            </div>
+            <div class="mt-5">
+              <a
+                href={`/products/${cat.data.slug}/`}
+                class="text-sm font-semibold text-brand hover:underline"
+              >
+                Explore {cat.data.title} &rarr;
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {/* Section 3: Featured Spec Table */}
+  <section data-composition="spec-comparison" class="border-y border-border bg-surface py-14">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <h2 class="text-2xl font-bold text-ink">Featured Export SKUs</h2>
+      <p class="mt-1 text-sm text-ink-muted">
+        Compare material grades, standards, and consolidated MOQs directly before requesting pricing.
+      </p>
+
+      <div class="mt-6 overflow-x-auto rounded-lg border border-border">
+        <table class="min-w-full divide-y divide-border text-left text-sm">
+          <thead class="bg-surface-alt text-xs uppercase tracking-wider text-ink-muted">
+            <tr>
+              <th class="px-4 py-3">SKU &amp; Product</th>
+              <th class="px-4 py-3">Standard</th>
+              <th class="px-4 py-3">Material</th>
+              <th class="px-4 py-3">MOQ</th>
+              <th class="px-4 py-3">Action</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-border bg-surface">
+            {products.map((prod) => (
+              <tr>
+                <td class="px-4 py-3 font-medium text-ink">
+                  <a href={`/products/${prod.data.category}/${prod.data.slug}/`} class="hover:text-brand">
+                    {prod.data.title}
+                  </a>
+                  <div class="font-mono text-xs text-ink-muted">{prod.data.sku}</div>
+                </td>
+                <td class="px-4 py-3 text-ink-muted">{prod.data.standard}</td>
+                <td class="px-4 py-3 text-ink-muted">{prod.data.material}</td>
+                <td class="px-4 py-3 text-ink-muted">{prod.data.moq}</td>
+                <td class="px-4 py-3">
+                  <a
+                    href={`/contact/?product=${encodeURIComponent(prod.data.sku)}`}
+                    class="font-semibold text-brand hover:underline"
+                  >
+                    Quote
+                  </a>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  {/* Section 4: Dark Contrast Statement (Trading-Company Trust) */}
+  <section data-composition="dark-statement" class="bg-surface-dark py-14 text-ink-on-dark">
+    <div class="mx-auto grid max-w-6xl gap-8 px-4 sm:px-6 lg:grid-cols-3">
+      <div>
+        <p class="font-mono text-xs uppercase tracking-wider text-slate-400">01 / Consolidation</p>
+        <h3 class="mt-2 text-lg font-bold">One Order Across Specialist Factories</h3>
+        <p class="mt-2 text-sm leading-relaxed text-slate-300">
+          {fact('sourcing.consolidation')}. Avoid managing separate factory MOQs, split invoices, and staggered lead times.
+        </p>
+      </div>
+      <div>
+        <p class="font-mono text-xs uppercase tracking-wider text-slate-400">02 / Independent QC</p>
+        <h3 class="mt-2 text-lg font-bold">Pre-Shipment Verification</h3>
+        <p class="mt-2 text-sm leading-relaxed text-slate-300">
+          Every consolidated lot follows {fact('qc.inspection_standard')}, with {fact('qc.third_party_testing')}.
+        </p>
+      </div>
+      <div>
+        <p class="font-mono text-xs uppercase tracking-wider text-slate-400">03 / Export Fulfillment</p>
+        <h3 class="mt-2 text-lg font-bold">Custom Packaging &amp; Clear Incoterms</h3>
+        <p class="mt-2 text-sm leading-relaxed text-slate-300">
+          Private-label cartons, barcode labeling, moisture-barrier packing, and flexible {fact('commercial.incoterms')} shipping.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  {/* Section 5: GEO Buying Guides */}
+  <section data-composition="buyer-guides" class="py-14">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <h2 class="text-2xl font-bold text-ink">Procurement &amp; Technical Guides</h2>
+          <p class="mt-1 text-sm text-ink-muted">
+            Material comparisons and consolidation workflows written for overseas buyers.
+          </p>
+        </div>
+        <a href="/guides/" class="text-sm font-semibold text-brand hover:underline">
+          All guides &rarr;
+        </a>
+      </div>
+
+      <div class="mt-8 grid gap-6 md:grid-cols-2">
+        {guides.map((g) => (
+          <article class="rounded-lg border border-border bg-surface p-6">
+            <p class="font-mono text-xs uppercase text-brand">{g.data.guideType}</p>
+            <h3 class="mt-2 text-lg font-bold text-ink">
+              <a href={`/guides/${g.data.slug}/`} class="hover:text-brand">
+                {g.data.title}
+              </a>
+            </h3>
+            <p class="mt-2 text-sm leading-relaxed text-ink-muted">{g.data.geoSummary}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {/* Section 6: CTA Close */}
+  <section data-composition="cta-rfq" class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="flex flex-wrap items-center justify-between gap-6 rounded-lg border border-border bg-surface p-8">
+      <div class="max-w-xl space-y-2">
+        <h2 class="text-2xl font-bold text-ink">Have a Multi-SKU List or CAD Drawing?</h2>
+        <p class="text-sm text-ink-muted">
+          Upload PDF, DWG, STEP, or Excel BOM files directly. Our sourcing team responds within {fact('contact.response_sla')}.
+        </p>
+      </div>
+      <a
+        href="/contact/"
+        data-rfq-cta
+        class="rounded bg-brand px-6 py-3 text-sm font-semibold text-brand-contrast hover:bg-brand-hover"
+      >
+        Request a Consolidated Quote
+      </a>
+    </div>
+  </section>
+</SiteLayout>

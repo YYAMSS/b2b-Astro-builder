@@ -1,0 +1,63 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { fact } from '../lib/company';
+
+const brand = fact('company.brand_name');
+---
+
+<SiteLayout
+  title={`Quality Inspection & Third-Party Testing | ${brand}`}
+  description={`Independent pre-shipment AQL 2.5 inspection, sample verification, and SGS/TUV third-party testing coordinated by ${brand}.`}
+>
+  <section class="mx-auto max-w-5xl px-4 py-12 sm:px-6 space-y-10">
+    <div class="space-y-3">
+      <p class="font-mono text-xs uppercase tracking-wider text-brand">Quality Assurance</p>
+      <h1 class="text-3xl font-bold text-ink sm:text-4xl">Independent Pre-Shipment Quality Inspection</h1>
+      <p class="text-base leading-relaxed text-ink-muted">
+        {brand} applies {fact('qc.inspection_standard')} before balance release and container loading, supplemented by{' '}
+        {fact('qc.third_party_testing')}.
+      </p>
+    </div>
+
+    <ol class="grid gap-5 md:grid-cols-4">
+      <li class="rounded-lg border border-border bg-surface p-5">
+        <p class="font-mono text-xs text-brand">Step 01</p>
+        <h2 class="mt-1 text-base font-bold text-ink">Pre-Production Sample</h2>
+        <p class="mt-2 text-xs leading-relaxed text-ink-muted">
+          Confirm thread tolerance, alloy grade, markings, and packaging specs against approved drawings before bulk runs.
+        </p>
+      </li>
+      <li class="rounded-lg border border-border bg-surface p-5">
+        <p class="font-mono text-xs text-brand">Step 02</p>
+        <h2 class="mt-1 text-base font-bold text-ink">Batch Dimensional Check</h2>
+        <p class="mt-2 text-xs leading-relaxed text-ink-muted">
+          Verify thread go/no-go gauges, key dimensions, surface finish, and head/body grade stamps on sampled lots.
+        </p>
+      </li>
+      <li class="rounded-lg border border-border bg-surface p-5">
+        <p class="font-mono text-xs text-brand">Step 03</p>
+        <h2 class="mt-1 text-base font-bold text-ink">Third-Party Lab Testing</h2>
+        <p class="mt-2 text-xs leading-relaxed text-ink-muted">
+          Arrange optional SGS, TUV, or Intertek PMI alloy composition, tensile, or salt-spray test reports per order.
+        </p>
+      </li>
+      <li class="rounded-lg border border-border bg-surface p-5">
+        <p class="font-mono text-xs text-brand">Step 04</p>
+        <h2 class="mt-1 text-base font-bold text-ink">Packing &amp; Loading Audit</h2>
+        <p class="mt-2 text-xs leading-relaxed text-ink-muted">
+          Confirm carton weight, shipping marks, pallet strapping, and container loading photos prior to vessel departure.
+        </p>
+      </li>
+    </ol>
+
+    <div class="rounded-lg border border-border bg-surface-alt p-6 flex flex-wrap items-center justify-between gap-4">
+      <div>
+        <p class="font-semibold text-ink">Need a sample inspection checklist or pre-production sample?</p>
+        <p class="text-xs text-ink-muted">Specify your required testing standards in your inquiry.</p>
+      </div>
+      <a href="/contact/" data-rfq-cta class="rounded bg-brand px-5 py-2.5 text-sm font-semibold text-brand-contrast hover:bg-brand-hover">
+        Request Sample &amp; QC Details
+      </a>
+    </div>
+  </section>
+</SiteLayout>

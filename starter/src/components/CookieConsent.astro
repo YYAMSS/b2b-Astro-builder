@@ -1,0 +1,224 @@
+---
+import siteConfig from '../../site.config.mjs';
+
+const ga4Id = siteConfig.analytics?.ga4Id || '';
+const gtmId = siteConfig.analytics?.gtmId || '';
+const hasTags = Boolean(ga4Id || gtmId);
+const enabled = Boolean(siteConfig.cookieConsent?.enabled) && (hasTags || Boolean(siteConfig.cookieConsent?.alwaysShow));
+const revision = Number(siteConfig.cookieConsent?.revision || 1);
+const expiryDays = Number(siteConfig.cookieConsent?.expiryDays || 180);
+---
+
+{enabled && (
+  <>
+    {/* Google Consent Mode v2 default-denied MUST execute before any Google tag loads */}
+    <script is:inline define:vars={{ ga4Id, gtmId, revision, expiryDays }}>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        window.dataLayer.push(arguments);
+      }
+      window.gtag = window.gtag || gtag;
+
+      gtag('consent', 'default', {
+        analytics_storage: 'denied',
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+        wait_for_update: 500,
+      });
+
+      (function initConsentManager() {
+        var STORAGE_KEY = 'b2b_cookie_consent_v2';
+        var tagsLoaded = false;
+
+        function readStored() {
+          try {
+            var raw = localStorage.getItem(STORAGE_KEY);
+            if (!raw) return null;
+            var parsed = JSON.parse(raw);
+            if (!parsed || parsed.revision !== revision) return null;
+            if (parsed.expiresAt && Date.now() > parsed.expiresAt) return null;
+            return parsed;
+          } catch {
+            return null;
+          }
+        }
+
+        function clearGoogleCookies() {
+          var names = document.cookie.split(';').map(function (c) { return c.trim().split('=')[0]; });
+          for (var i = 0; i < names.length; i++) {
+            var n = names[i];
+            if (n.indexOf('_ga') === 0 || n.indexOf('_gcl_') === 0) {
+              document.cookie = n + '=; Max-Age=0; path=/';
+            }
+          }
+        }
+
+        function loadTagsOnce() {
+          if (tagsLoaded) return;
+          if (!ga4Id && !gtmId) return;
+          tagsLoaded = true;
+          if (gtmId) {
+            var s = document.createElement('script');
+            s.async = true;
+            s.src = 'https://www.googletagmanager.com/gtm.js?id=' + encodeURIComponent(gtmId);
+            document.head.appendChild(s);
+            window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+          } else if (ga4Id) {
+            var g = document.createElement('script');
+            g.async = true;
+            g.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(ga4Id);
+            document.head.appendChild(g);
+            gtag('js', new Date());
+            gtag('config', ga4Id, { anonymize_ip: true });
+          }
+        }
+
+        function applyConsent(analytics, ads) {
+          gtag('consent', 'update', {
+            analytics_storage: analytics ? 'granted' : 'denied',
+            ad_storage: ads ? 'granted' : 'denied',
+            ad_user_data: ads ? 'granted' : 'denied',
+            ad_personalization: ads ? 'granted' : 'denied',
+          });
+          if (analytics || ads) {
+            loadTagsOnce();
+          } else {
+            clearGoogleCookies();
+          }
+        }
+
+        function saveConsent(analytics, ads) {
+          var record = {
+            revision: revision,
+            analytics: Boolean(analytics),
+            ads: Boolean(ads),
+            updatedAt: Date.now(),
+            expiresAt: Date.now() + expiryDays * 86400 * 1000,
+          };
+          try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(record));
+          } catch {}
+          applyConsent(record.analytics, record.ads);
+        }
+
+        window.__openCookieSettings = function () {
+          var banner = document.getElementById('cookie-consent-banner');
+          var prefs = document.getElementById('cookie-consent-prefs');
+          var stored = readStored();
+          var aBox = document.getElementById('cc-analytics');
+          var adBox = document.getElementById('cc-ads');
+          if (aBox) aBox.checked = Boolean(stored && stored.analytics);
+          if (adBox) adBox.checked = Boolean(stored && stored.ads);
+          if (banner) banner.hidden = false;
+          if (prefs) prefs.hidden = false;
+        };
+
+        document.addEventListener('DOMContentLoaded', function () {
+          var banner = document.getElementById('cookie-consent-banner');
+          var prefs = document.getElementById('cookie-consent-prefs');
+          var stored = readStored();
+          if (stored) {
+            applyConsent(stored.analytics, stored.ads);
+          } else if (banner) {
+            banner.hidden = false;
+          }
+
+          var btnAccept = document.getElementById('cc-accept-all');
+          var btnReject = document.getElementById('cc-reject-all');
+          var btnCustomize = document.getElementById('cc-customize');
+          var btnSave = document.getElementById('cc-save-prefs');
+
+          if (btnAccept) {
+            btnAccept.addEventListener('click', function () {
+              saveConsent(true, true);
+              if (banner) banner.hidden = true;
+            });
+          }
+          if (btnReject) {
+            btnReject.addEventListener('click', function () {
+              saveConsent(false, false);
+              if (banner) banner.hidden = true;
+            });
+          }
+          if (btnCustomize && prefs) {
+            btnCustomize.addEventListener('click', function () {
+              prefs.hidden = !prefs.hidden;
+            });
+          }
+          if (btnSave) {
+            btnSave.addEventListener('click', function () {
+              var aBox = document.getElementById('cc-analytics');
+              var adBox = document.getElementById('cc-ads');
+              saveConsent(Boolean(aBox && aBox.checked), Boolean(adBox && adBox.checked));
+              if (banner) banner.hidden = true;
+            });
+          }
+        });
+      })();
+    </script>
+
+    <aside
+      id="cookie-consent-banner"
+      data-cookie-consent
+      hidden
+      role="dialog"
+      aria-label="Cookie preferences"
+      class="fixed bottom-4 left-4 right-4 z-50 mx-auto max-w-2xl rounded-lg border border-border bg-surface p-5 shadow-xl"
+    >
+      <div class="space-y-3">
+        <p class="text-sm font-semibold text-ink">Cookie &amp; Privacy Preferences</p>
+        <p class="text-xs leading-relaxed text-ink-muted">
+          We use strictly necessary cookies for inquiry form security. Optional analytics and advertising cookies stay
+          disabled unless you explicitly accept them. See our <a href="/privacy-policy/" class="underline text-brand">Privacy Policy</a>.
+        </p>
+
+        <div id="cookie-consent-prefs" hidden class="space-y-2 rounded border border-border bg-surface-alt p-3 text-xs">
+          <label class="flex items-start gap-2">
+            <input type="checkbox" checked disabled class="mt-0.5" />
+            <span><strong>Strictly Necessary</strong> — Turnstile spam protection and preference storage.</span>
+          </label>
+          <label class="flex items-start gap-2 cursor-pointer">
+            <input id="cc-analytics" type="checkbox" class="mt-0.5" />
+            <span><strong>Analytics</strong> — Aggregated traffic and page performance measurement.</span>
+          </label>
+          <label class="flex items-start gap-2 cursor-pointer">
+            <input id="cc-ads" type="checkbox" class="mt-0.5" />
+            <span><strong>Advertising</strong> — Conversion measurement for paid search campaigns.</span>
+          </label>
+          <button
+            id="cc-save-prefs"
+            type="button"
+            class="mt-2 rounded border border-brand bg-brand px-3 py-1.5 text-xs font-medium text-brand-contrast hover:bg-brand-hover"
+          >
+            Save Preferences
+          </button>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 pt-1">
+          <button
+            id="cc-accept-all"
+            type="button"
+            class="rounded bg-brand px-4 py-2 text-xs font-medium text-brand-contrast hover:bg-brand-hover"
+          >
+            Accept All
+          </button>
+          <button
+            id="cc-reject-all"
+            type="button"
+            class="rounded border border-border bg-surface px-4 py-2 text-xs font-medium text-ink hover:bg-surface-alt"
+          >
+            Reject Non-Essential
+          </button>
+          <button
+            id="cc-customize"
+            type="button"
+            class="ml-auto text-xs font-medium text-ink-muted underline hover:text-ink"
+          >
+            Customize
+          </button>
+        </div>
+      </div>
+    </aside>
+  </>
+)}

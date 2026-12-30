@@ -1,0 +1,75 @@
+# Site Contract (fill incrementally — never block initial preview on missing accounts)
+site_id: example-site-en
+business_model: trading # trading | factory | hybrid
+brand_name: "Pending"
+primary_domain: "pending-domain.com"
+
+audience:
+  buyer_roles:
+    - "Procurement manager"
+    - "Importer / distributor"
+    - "Project engineer"
+  target_countries:
+    - "United States"
+    - "Germany"
+  languages:
+    default: "en"
+    published: ["en"]
+    planned: [] # e.g. ["de", "es"]
+
+cluster:
+  niche: "industrial-fasteners"
+  differentiation_note: "Distinct vertical / market intent vs other sites in cluster"
+  design_history_dir: "../design-history"
+
+media:
+  mode: "local" # local | r2
+  r2_custom_domain: "" # e.g. https://media.yourbrand.com (never r2.dev)
+
+inquiry:
+  enabled: true
+  endpoint: "/api/inquiry"
+  d1_mode: "dedicated" # dedicated | shared_by_site_id
+  drawing_attachments:
+    enabled: true
+    storage: "r2_private_or_resend" # r2_private_or_resend | resend_only
+    max_file_mb: 10
+  thank_you_route: "/thank-you/"
+  tidio:
+    enabled: false
+    public_key: ""
+
+compliance:
+  gdpr_cookie_consent_v2: true
+  ga4_id: ""
+  gtm_id: ""
+
+route_matrix:
+  - route: "/"
+    intent: "Commercial supplier overview & product routing"
+    template: "home"
+    primary_cta: "Request a Quote"
+  - route: "/products/"
+    intent: "Category browsing & spec qualification"
+    template: "products-index"
+    primary_cta: "View Category"
+  - route: "/sourcing-capabilities/"
+    intent: "Multi-SKU consolidation & vetted partner factory trust"
+    template: "sourcing"
+    primary_cta: "Send Sourcing List"
+  - route: "/quality-inspection/"
+    intent: "Pre-shipment AQL QC & third-party lab testing proof"
+    template: "quality"
+    primary_cta: "Request Sample / QC Report"
+  - route: "/guides/"
+    intent: "GEO high-citation buying & comparison guides"
+    template: "guides-index"
+    primary_cta: "Get Spec Recommendation"
+  - route: "/about/"
+    intent: "Company identity & export compliance proof"
+    template: "about"
+    primary_cta: "Contact Sales"
+  - route: "/contact/"
+    intent: "Frictionless RFQ + drawing upload"
+    template: "contact"
+    primary_cta: "Submit Inquiry"

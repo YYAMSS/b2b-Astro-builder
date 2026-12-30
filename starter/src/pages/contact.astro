@@ -1,0 +1,39 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import RfqForm from '../components/RfqForm.astro';
+import { fact } from '../lib/company';
+
+const brand = fact('company.brand_name');
+const salesEmail = fact('contact.sales_email');
+---
+
+<SiteLayout
+  title={`Contact & Request a Quote | ${brand}`}
+  description={`Submit a B2B inquiry or attach drawings and BOM files to ${brand}. Response within ${fact('contact.response_sla')}.`}
+>
+  <section class="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+    <div class="grid gap-10 lg:grid-cols-12">
+      <div class="space-y-4 lg:col-span-5">
+        <p class="font-mono text-xs uppercase tracking-wider text-brand">Direct Export RFQ</p>
+        <h1 class="text-3xl font-bold text-ink sm:text-4xl">Request a Quote</h1>
+        <p class="text-sm leading-relaxed text-ink-muted">
+          Send your product list, standard codes, target quantities, or CAD drawings. We review every specification and
+          reply within {fact('contact.response_sla')}.
+        </p>
+
+        <div class="rounded-lg border border-border bg-surface p-5 space-y-2 text-sm">
+          <p class="font-semibold text-ink">Direct Contact</p>
+          <p>
+            Email: <a href={`mailto:${salesEmail}`} class="font-medium text-brand underline">{salesEmail}</a>
+          </p>
+          <p class="text-ink-muted">Location: {fact('company.location')}</p>
+          <p class="text-ink-muted">Supported Terms: {fact('commercial.incoterms')}</p>
+        </div>
+      </div>
+
+      <div class="lg:col-span-7">
+        <RfqForm />
+      </div>
+    </div>
+  </section>
+</SiteLayout>

@@ -1,0 +1,58 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { fact } from '../lib/company';
+
+const brand = fact('company.brand_name');
+---
+
+<SiteLayout
+  title={`Inquiry Received | ${brand}`}
+  description={`Thank you for submitting your quotation request to ${brand}.`}
+  noindex={true}
+>
+  <section class="mx-auto max-w-3xl px-4 py-16 text-center sm:px-6 space-y-5">
+    <p class="font-mono text-xs uppercase tracking-wider text-success">Inquiry Recorded</p>
+    <h1 class="text-3xl font-bold text-ink sm:text-4xl">Thank You for Your Inquiry</h1>
+    <p class="text-sm leading-relaxed text-ink-muted">
+      Your quotation request has been saved to our system. Our export sourcing team will review your specifications and
+      reply within {fact('contact.response_sla')}.
+    </p>
+    <p id="thank-you-ref" class="hidden font-mono text-sm font-semibold text-ink"></p>
+    <div class="pt-4 flex justify-center gap-3">
+      <a href="/products/" class="rounded bg-brand px-5 py-2.5 text-sm font-semibold text-brand-contrast hover:bg-brand-hover">
+        Back to Products
+      </a>
+      <a href="/guides/" class="rounded border border-border bg-surface px-5 py-2.5 text-sm font-semibold text-ink hover:bg-surface-alt">
+        Read Buying Guides
+      </a>
+    </div>
+  </section>
+
+  {/* Deduplicated conversion event: fires once per real inquiry ref ID without PII */}
+  <script is:inline>
+    (function trackUniqueConversion() {
+      var params = new URLSearchParams(window.location.search);
+      var ref = params.get('ref') || '';
+      if (!ref) return;
+
+      var refEl = document.getElementById('thank-you-ref');
+      if (refEl) {
+        refEl.textContent = 'Reference ID: ' + ref;
+        refEl.classList.remove('hidden');
+      }
+
+      try {
+        var submittedFlag = sessionStorage.getItem('rfq_submitted_' + ref);
+        var alreadyFired = sessionStorage.getItem('conv_fired_' + ref);
+        if (submittedFlag === '1' && !alreadyFired) {
+          sessionStorage.setItem('conv_fired_' + ref, '1');
+          window.dataLayer = window.dataLayer || [];
+          window.dataLayer.push({
+            event: 'generate_lead',
+            inquiry_id: ref,
+          });
+        }
+      } catch {}
+    })();
+  </script>
+</SiteLayout>

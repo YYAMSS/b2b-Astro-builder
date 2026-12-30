@@ -1,0 +1,47 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { fact } from '../lib/company';
+
+const brand = fact('company.brand_name');
+---
+
+<SiteLayout
+  title={`About ${brand}`}
+  description={`${fact('company.legal_name')} is an export trading and sourcing company based in ${fact('company.location')}, consolidating industrial fasteners and marine rigging for overseas buyers.`}
+>
+  <section class="mx-auto max-w-4xl px-4 py-12 sm:px-6 space-y-6">
+    <h1 class="text-3xl font-bold text-ink sm:text-4xl">About {brand}</h1>
+    <p class="text-base leading-relaxed text-ink-muted">
+      {fact('company.legal_name')} is an export trading and sourcing partner based in {fact('company.location')}. We
+      focus on transparent supply-chain coordination: matching each buyer specification with audited specialist partner
+      factories, verifying quality prior to shipment, and consolidating multi-SKU export orders.
+    </p>
+    <div class="rounded-lg border border-border bg-surface p-6">
+      <h2 class="text-lg font-bold text-ink">Verified Company Profile</h2>
+      <dl class="mt-4 divide-y divide-border text-sm">
+        <div class="flex justify-between gap-4 py-2.5">
+          <dt class="text-ink-muted">Legal Entity</dt>
+          <dd class="font-medium text-ink">{fact('company.legal_name')}</dd>
+        </div>
+        <div class="flex justify-between gap-4 py-2.5">
+          <dt class="text-ink-muted">Location</dt>
+          <dd class="font-medium text-ink">{fact('company.location')}</dd>
+        </div>
+        <div class="flex justify-between gap-4 py-2.5">
+          <dt class="text-ink-muted">Business Model</dt>
+          <dd class="font-medium text-ink">Export Trading &amp; Multi-SKU Sourcing Partner</dd>
+        </div>
+        <div class="flex justify-between gap-4 py-2.5">
+          <dt class="text-ink-muted">Inspection Standard</dt>
+          <dd class="font-medium text-ink">{fact('qc.inspection_standard')}</dd>
+        </div>
+        <div class="flex justify-between gap-4 py-2.5">
+          <dt class="text-ink-muted">Direct Sales Email</dt>
+          <dd class="font-medium text-brand">
+            <a href={`mailto:${fact('contact.sales_email')}`} class="underline">{fact('contact.sales_email')}</a>
+          </dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+</SiteLayout>

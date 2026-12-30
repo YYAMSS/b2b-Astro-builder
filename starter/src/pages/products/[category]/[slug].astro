@@ -1,0 +1,169 @@
+---
+import { getCollection, render } from 'astro:content';
+import SiteLayout from '../../../layouts/SiteLayout.astro';
+import { fact } from '../../../lib/company';
+import siteConfig from '../../../../site.config.mjs';
+
+export async function getStaticPaths() {
+  const products = await getCollection('products');
+  return products.map((product) => ({
+    params: { category: product.data.category, slug: product.data.slug },
+    props: { product },
+  }));
+}
+
+const { product } = Astro.props;
+const { Content } = await render(product);
+const brand = fact('company.brand_name');
+const allProducts = await getCollection('products');
+const relatedProducts = allProducts.filter((p) => p.data.slug !== product.data.slug).slice(0, 3);
+
+const canonical = `${siteConfig.siteUrl}/products/${product.data.category}/${product.data.slug}/`;
+const schemas: Array<Record<string, unknown>> = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    name: product.data.title,
+    sku: product.data.sku,
+    description: product.data.description,
+    material: product.data.material,
+    brand: { '@type': 'Brand', name: brand },
+    url: canonical,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${siteConfig.siteUrl}/` },
+      { '@type': 'ListItem', position: 2, name: 'Products', item: `${siteConfig.siteUrl}/products/` },
+      { '@type': 'ListItem', position: 3, name: product.data.category, item: `${siteConfig.siteUrl}/products/${product.data.category}/` },
+      { '@type': 'ListItem', position: 4, name: product.data.title, item: canonical },
+    ],
+  },
+];
+
+if (product.data.faqs.length > 0) {
+  schemas.push({
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: product.data.faqs.map((item) => ({
+      '@type': 'Question',
+      name: item.question,
+      acceptedAnswer: { '@type': 'Answer', text: item.answer },
+    })),
+  });
+}
+---
+
+<SiteLayout
+  title={`${product.data.title} (${product.data.sku}) | ${brand}`}
+  description={product.data.description}
+  jsonLd={schemas}
+>
+  <article class="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+    <nav aria-label="Breadcrumb" class="mb-4 text-xs text-ink-muted">
+      <a href="/" class="hover:underline">Home</a> /
+      <a href="/products/" class="hover:underline">Products</a> /
+      <a href={`/products/${product.data.category}/`} class="hover:underline">{product.data.category}</a> /
+      <span class="text-ink">{product.data.sku}</span>
+    </nav>
+
+    <div class="grid gap-10 lg:grid-cols-12">
+      <div class="space-y-4 lg:col-span-7">
+        <p class="font-mono text-xs uppercase tracking-wider text-brand">
+          SKU: {product.data.sku} &middot; {product.data.standard}
+        </p>
+        <h1 class="text-3xl font-bold text-ink sm:text-4xl">{product.data.title}</h1>
+        <p class="text-sm leading-relaxed text-ink-muted">{product.data.geoSummary}</p>
+        <div class="prose max-w-none text-sm leading-relaxed text-ink">
+          <Content />
+        </div>
+      </div>
+
+      <aside class="rounded-lg border border-border bg-surface p-6 lg:col-span-5">
+        <h2 class="text-base font-bold text-ink">Commercial Summary</h2>
+        <dl class="mt-4 divide-y divide-border text-sm">
+          <div class="flex justify-between gap-4 py-2.5">
+            <dt class="text-ink-muted">Material</dt>
+            <dd class="text-right font-medium text-ink">{product.data.material}</dd>
+          </div>
+          <div class="flex justify-between gap-4 py-2.5">
+            <dt class="text-ink-muted">MOQ</dt>
+            <dd class="text-right font-medium text-ink">{product.data.moq}</dd>
+          </div>
+          <div class="flex justify-between gap-4 py-2.5">
+            <dt class="text-ink-muted">Lead Time</dt>
+            <dd class="text-right font-medium text-ink">{product.data.leadTime}</dd>
+          </div>
+          <div class="flex justify-between gap-4 py-2.5">
+            <dt class="text-ink-muted">Packaging</dt>
+            <dd class="text-right font-medium text-ink">{product.data.packaging}</dd>
+          </div>
+        </dl>
+        <div class="mt-6 flex flex-col gap-2">
+          <a
+            href={`/contact/?product=${encodeURIComponent(`${product.data.title} (${product.data.sku})`)}`}
+            data-rfq-cta
+            class="rounded bg-brand px-5 py-3 text-center text-sm font-semibold text-brand-contrast hover:bg-brand-hover"
+          >
+            Request Quote / Upload Drawing
+          </a>
+          <p class="text-center text-xs text-ink-muted">
+            Supports PDF, DWG, STEP, and Excel BOM attachments.
+          </p>
+        </div>
+      </aside>
+    </div>
+
+    {/* Structured Spec Table */}
+    <section class="mt-12">
+      <h2 class="text-xl font-bold text-ink">Technical Specifications</h2>
+      <div class="mt-4 overflow-x-auto rounded-lg border border-border">
+        <table class="min-w-full divide-y divide-border text-left text-sm">
+          <tbody class="divide-y divide-border bg-surface">
+            {product.data.specs.map((row) => (
+              <tr>
+                <th class="w-1/3 bg-surface-alt px-4 py-3 font-medium text-ink">{row.parameter}</th>
+                <td class="px-4 py-3 text-ink-muted">{row.value}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    {/* Visible Buyer FAQ (matches FAQPage JSON-LD) */}
+    {product.data.faqs.length > 0 && (
+      <section class="mt-12">
+        <h2 class="text-xl font-bold text-ink">Procurement FAQ</h2>
+        <div class="mt-4 space-y-4">
+          {product.data.faqs.map((item) => (
+            <div class="rounded-lg border border-border bg-surface p-5">
+              <h3 class="text-sm font-bold text-ink">{item.question}</h3>
+              <p class="mt-1.5 text-sm leading-relaxed text-ink-muted">{item.answer}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+    )}
+
+    {/* Related Products */}
+    {relatedProducts.length > 0 && (
+      <section class="mt-12 border-t border-border pt-10">
+        <h2 class="text-xl font-bold text-ink">Related Export SKUs</h2>
+        <div class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {relatedProducts.map((item) => (
+            <a
+              href={`/products/${item.data.category}/${item.data.slug}/`}
+              class="rounded-lg border border-border bg-surface p-4 hover:border-brand"
+            >
+              <p class="font-mono text-xs text-brand">{item.data.sku}</p>
+              <p class="mt-1 text-sm font-bold text-ink">{item.data.title}</p>
+              <p class="mt-1 text-xs text-ink-muted">{item.data.material}</p>
+            </a>
+          ))}
+        </div>
+      </section>
+    )}
+  </article>
+</SiteLayout>

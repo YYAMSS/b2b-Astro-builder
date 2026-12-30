@@ -1,0 +1,204 @@
+---
+import '../styles/global.css';
+import siteConfig from '../../site.config.mjs';
+import { fact, businessModel } from '../lib/company';
+import CookieConsent from '../components/CookieConsent.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  noindex?: boolean;
+  jsonLd?: Record<string, unknown> | Array<Record<string, unknown>>;
+  lang?: string;
+}
+
+const {
+  title,
+  description,
+  noindex = false,
+  jsonLd,
+  lang = siteConfig.defaultLocale || 'en',
+} = Astro.props;
+
+const brandName = fact('company.brand_name', 'NorthPort Industrial Supply');
+const salesEmail = fact('contact.sales_email', 'sales@northport-supply.com');
+const location = fact('company.location', '');
+const isRtl = ['ar', 'he', 'fa', 'ur'].includes(lang);
+
+const canonicalUrl = new URL(Astro.url.pathname, siteConfig.siteUrl).toString();
+const normalizedPath = Astro.url.pathname;
+
+const navLinks = [
+  { label: 'Products', href: '/products/' },
+  {
+    label: businessModel === 'factory' ? 'OEM / ODM' : 'Sourcing',
+    href: '/sourcing-capabilities/',
+  },
+  { label: 'Quality QC', href: '/quality-inspection/' },
+  { label: 'Guides', href: '/guides/' },
+  { label: 'About', href: '/about/' },
+];
+
+const orgSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: brandName,
+  url: siteConfig.siteUrl,
+  email: salesEmail,
+};
+
+const schemas = Array.isArray(jsonLd) ? [orgSchema, ...jsonLd] : jsonLd ? [orgSchema, jsonLd] : [orgSchema];
+
+const tidioEnabled = Boolean(siteConfig.tidio?.enabled && siteConfig.tidio?.publicKey);
+const tidioExcluded = (siteConfig.tidio?.excludePaths || []).includes(normalizedPath);
+const renderTidio = tidioEnabled && !tidioExcluded;
+
+const showLocaleSwitcher = (siteConfig.publishedLocales || []).length > 1;
+const hasConsentButton =
+  Boolean(siteConfig.cookieConsent?.enabled) &&
+  (Boolean(siteConfig.analytics?.ga4Id || siteConfig.analytics?.gtmId) || Boolean(siteConfig.cookieConsent?.alwaysShow));
+---
+
+<!doctype html>
+<html lang={lang} dir={isRtl ? 'rtl' : 'ltr'}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    {noindex && <meta name="robots" content="noindex, follow" />}
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:site_name" content={brandName} />
+
+    {schemas.map((schema) => (
+      <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />
+    ))}
+
+    <CookieConsent />
+  </head>
+  <body class="min-h-screen flex flex-col bg-bg text-ink antialiased">
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded focus:bg-brand focus:px-3 focus:py-2 focus:text-sm focus:text-brand-contrast">
+      Skip to content
+    </a>
+
+    <header class="sticky top-0 z-40 border-b border-border bg-surface/95 backdrop-blur">
+      <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-4 sm:px-6">
+        <a href="/" class="text-base font-bold tracking-tight text-ink">
+          {brandName}
+        </a>
+
+        <nav data-primary-nav aria-label="Primary" class="hidden items-center gap-6 md:flex">
+          {navLinks.map((item) => (
+            <a
+              href={item.href}
+              class="text-sm font-medium text-ink-muted transition-colors hover:text-brand"
+            >
+              {item.label}
+            </a>
+          ))}
+        </nav>
+
+        <div class="flex items-center gap-3">
+          {showLocaleSwitcher && (
+            <span class="text-xs font-medium uppercase text-ink-muted">{lang}</span>
+          )}
+          <a
+            href="/contact/"
+            data-rfq-cta
+            class="rounded bg-brand px-4 py-2 text-sm font-semibold text-brand-contrast transition-colors hover:bg-brand-hover"
+          >
+            Get a Quote
+          </a>
+        </div>
+      </div>
+
+      {/* Zero-JS accessible mobile nav */}
+      <details class="border-t border-border md:hidden">
+        <summary class="cursor-pointer px-4 py-2.5 text-sm font-medium text-ink">
+          Menu
+        </summary>
+        <div class="flex flex-col gap-2 border-t border-border bg-surface px-4 py-3">
+          {navLinks.map((item) => (
+            <a href={item.href} class="py-1 text-sm font-medium text-ink-muted hover:text-brand">
+              {item.label}
+            </a>
+          ))}
+          <a href="/contact/" class="py-1 text-sm font-semibold text-brand">
+            Request a Quote
+          </a>
+        </div>
+      </details>
+    </header>
+
+    <main id="main-content" class="flex-1">
+      <slot />
+    </main>
+
+    <footer class="mt-16 border-t border-border bg-surface-dark text-ink-on-dark">
+      <div class="mx-auto grid max-w-6xl gap-8 px-4 py-12 sm:grid-cols-2 lg:grid-cols-4 sm:px-6">
+        <div class="space-y-2">
+          <p class="text-base font-bold">{brandName}</p>
+          <p class="text-xs leading-relaxed text-slate-300">
+            {fact('company.positioning')}
+          </p>
+        </div>
+
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Catalog</p>
+          <ul class="mt-3 space-y-2 text-sm text-slate-200">
+            <li><a href="/products/" class="hover:underline">All Products</a></li>
+            <li><a href="/products/stainless-fasteners/" class="hover:underline">Stainless Fasteners</a></li>
+            <li><a href="/products/rigging-hardware/" class="hover:underline">Marine Rigging Hardware</a></li>
+            <li><a href="/guides/" class="hover:underline">Buying Guides</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Supply &amp; Compliance</p>
+          <ul class="mt-3 space-y-2 text-sm text-slate-200">
+            <li><a href="/sourcing-capabilities/" class="hover:underline">Sourcing Capabilities</a></li>
+            <li><a href="/quality-inspection/" class="hover:underline">Quality Inspection</a></li>
+            <li><a href="/about/" class="hover:underline">About Us</a></li>
+            <li><a href="/contact/" class="hover:underline">Contact &amp; RFQ</a></li>
+          </ul>
+        </div>
+
+        <div class="space-y-2 text-sm text-slate-200">
+          <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Direct Inquiry</p>
+          <p><a href={`mailto:${salesEmail}`} class="underline">{salesEmail}</a></p>
+          {location && <p class="text-xs text-slate-300">{location}</p>}
+          <p class="text-xs text-slate-300">Response SLA: {fact('contact.response_sla', 'Within 24 business hours')}</p>
+        </div>
+      </div>
+
+      <div class="border-t border-slate-800">
+        <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-4 text-xs text-slate-400 sm:px-6">
+          <p>&copy; {new Date().getFullYear()} {fact('company.legal_name', brandName)}. All rights reserved.</p>
+          <div class="flex flex-wrap items-center gap-4">
+            <a href="/privacy-policy/" class="hover:text-white">Privacy Policy</a>
+            <a href="/terms/" class="hover:text-white">Terms</a>
+            {hasConsentButton && (
+              <button
+                type="button"
+                onclick="window.__openCookieSettings && window.__openCookieSettings()"
+                class="underline hover:text-white"
+              >
+                Cookie Settings
+              </button>
+            )}
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    {renderTidio && (
+      <script is:inline src={`//code.tidio.co/${siteConfig.tidio.publicKey}.js`} async></script>
+    )}
+  </body>
+</html>

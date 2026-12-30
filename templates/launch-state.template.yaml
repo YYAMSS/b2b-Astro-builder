@@ -1,0 +1,41 @@
+# Launch State Tracker (DO NOT store secret values, passwords, or raw tokens here)
+site_id: example-site-en
+updated_at: ""
+
+milestones:
+  design_preview_approved: false
+  real_content_verified: false
+  quality_gate_passed: false
+  live_probe_passed: false
+  indexing_enabled: false
+
+cloudflare:
+  account_authorized: false
+  worker_name: ""
+  d1_database_name: ""
+  d1_database_id: ""
+  d1_schema_applied: false
+  r2_media_bucket: ""
+  r2_media_custom_domain: ""
+  r2_rfq_files_bucket: ""
+  turnstile_site_key: ""
+  turnstile_secret_set: false # true only after wrangler secret put / dashboard save
+  custom_domain_bound: false
+
+resend:
+  account_ready: false
+  sending_subdomain: "" # e.g. mail.yourdomain.com
+  spf_dkim_dmarc_verified: false
+  api_key_secret_set: false # RESEND_API_KEY
+  real_inbox_test_passed: false
+
+tidio:
+  requested: false
+  public_key_configured: false
+  real_inbox_test_passed: false
+
+post_launch:
+  gsc_sitemap_submitted: false
+  bing_sitemap_submitted: false
+  design_genome_archived_to_history: false
+  next_quarterly_review: ""

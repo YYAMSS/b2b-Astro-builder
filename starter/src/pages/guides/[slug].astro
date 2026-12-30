@@ -1,0 +1,107 @@
+---
+import { getCollection, render } from 'astro:content';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { fact } from '../../lib/company';
+import siteConfig from '../../../site.config.mjs';
+
+export async function getStaticPaths() {
+  const guides = await getCollection('guides');
+  return guides.map((guide, index) => ({
+    params: { slug: guide.data.slug },
+    props: {
+      guide,
+      prevGuide: index > 0 ? guides[index - 1] : null,
+      nextGuide: index < guides.length - 1 ? guides[index + 1] : null,
+    },
+  }));
+}
+
+const { guide, prevGuide, nextGuide } = Astro.props;
+const { Content, headings } = await render(guide);
+const brand = fact('company.brand_name');
+const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
+
+const allProducts = await getCollection('products');
+const relatedProducts = guide.data.relatedCategory
+  ? allProducts.filter((p) => p.data.category === guide.data.relatedCategory)
+  : allProducts.slice(0, 2);
+
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: guide.data.title,
+  description: guide.data.description,
+  datePublished: guide.data.publishedDate,
+  dateModified: guide.data.updatedDate,
+  author: { '@type': 'Organization', name: brand },
+  publisher: { '@type': 'Organization', name: brand },
+  mainEntityOfPage: `${siteConfig.siteUrl}/guides/${guide.data.slug}/`,
+};
+---
+
+<SiteLayout
+  title={`${guide.data.title} | ${brand}`}
+  description={guide.data.description}
+  jsonLd={articleSchema}
+>
+  <article class="mx-auto max-w-4xl px-4 py-12 sm:px-6">
+    <nav aria-label="Breadcrumb" class="mb-4 text-xs text-ink-muted">
+      <a href="/" class="hover:underline">Home</a> /
+      <a href="/guides/" class="hover:underline">Guides</a> /
+      <span class="text-ink">{guide.data.title}</span>
+    </nav>
+
+    <p class="font-mono text-xs uppercase text-brand">
+      {guide.data.guideType} &middot; Updated {guide.data.updatedDate}
+    </p>
+    <h1 class="mt-2 text-3xl font-bold text-ink sm:text-4xl">{guide.data.title}</h1>
+
+    <div class="mt-4 rounded-lg border border-border bg-surface-alt p-4 text-sm text-ink">
+      <strong>Key Answer:</strong> {guide.data.geoSummary}
+    </div>
+
+    {toc.length > 0 && (
+      <nav aria-label="Table of contents" class="mt-6 rounded border border-border bg-surface p-4 text-xs">
+        <p class="font-semibold uppercase tracking-wider text-ink-muted">Contents</p>
+        <ul class="mt-2 space-y-1.5">
+          {toc.map((h) => (
+            <li class={h.depth === 3 ? 'pl-4' : ''}>
+              <a href={`#${h.slug}`} class="text-brand hover:underline">{h.text}</a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    )}
+
+    <div class="prose mt-8 max-w-none space-y-4 text-sm leading-relaxed text-ink [&_h2]:mt-8 [&_h2]:text-xl [&_h2]:font-bold [&_table]:w-full [&_table]:border-collapse [&_th]:border [&_th]:border-border [&_th]:bg-surface-alt [&_th]:p-2.5 [&_td]:border [&_td]:border-border [&_td]:p-2.5 [&_ol]:list-decimal [&_ol]:pl-5 [&_ol]:space-y-2">
+      <Content />
+    </div>
+
+    {relatedProducts.length > 0 && (
+      <section class="mt-12 border-t border-border pt-8">
+        <h2 class="text-lg font-bold text-ink">Related Products</h2>
+        <div class="mt-4 grid gap-4 sm:grid-cols-2">
+          {relatedProducts.map((p) => (
+            <a href={`/products/${p.data.category}/${p.data.slug}/`} class="rounded border border-border bg-surface p-4 hover:border-brand">
+              <p class="font-mono text-xs text-brand">{p.data.sku}</p>
+              <p class="mt-1 text-sm font-bold text-ink">{p.data.title}</p>
+            </a>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <div class="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-border pt-6 text-sm">
+      {prevGuide ? (
+        <a href={`/guides/${prevGuide.data.slug}/`} class="text-brand hover:underline">
+          &larr; {prevGuide.data.title}
+        </a>
+      ) : <span />}
+      {nextGuide ? (
+        <a href={`/guides/${nextGuide.data.slug}/`} class="text-brand hover:underline">
+          {nextGuide.data.title} &rarr;
+        </a>
+      ) : <span />}
+    </div>
+  </article>
+</SiteLayout>

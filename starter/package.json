@@ -1,0 +1,26 @@
+{
+  "name": "b2b-astro-starter",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "check": "astro check",
+    "check:facts": "node scripts/check-facts.mjs .site-brief/facts.json --export src/data/company.json",
+    "build": "astro build",
+    "preview": "astro preview",
+    "validate:static": "node scripts/validate-static-site.mjs dist --config site.config.mjs --company src/data/company.json && node scripts/check-facts.mjs .site-brief/facts.json --scan-dist dist",
+    "quality": "npm run check && npm run check:facts && npm run build && npm run validate:static",
+    "check:live": "node scripts/check-live.mjs",
+    "deploy": "npm run quality && wrangler deploy"
+  },
+  "dependencies": {
+    "@tailwindcss/vite": "^4.1.0",
+    "astro": "^5.7.0",
+    "tailwindcss": "^4.1.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.4",
+    "typescript": "^5.8.0"
+  }
+}

@@ -1,0 +1,51 @@
+---
+import { getCollection } from 'astro:content';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { fact } from '../../lib/company';
+
+const brand = fact('company.brand_name');
+const categories = (await getCollection('categories')).sort((a, b) => a.data.order - b.data.order);
+const products = await getCollection('products');
+---
+
+<SiteLayout
+  title={`Products Catalog | ${brand}`}
+  description={`Browse stainless steel fasteners and marine rigging hardware supplied by ${brand} with flexible mixed-SKU MOQ and AQL 2.5 pre-shipment inspection.`}
+>
+  <section class="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+    <h1 class="text-3xl font-bold text-ink sm:text-4xl">Export Product Catalog</h1>
+    <p class="mt-3 max-w-3xl text-sm leading-relaxed text-ink-muted">
+      {brand} sources standardized stainless steel fasteners and marine rigging components from audited specialist
+      factories. Mix sizes and product lines in one consolidated shipment.
+    </p>
+
+    <div class="mt-10 grid gap-6 md:grid-cols-2">
+      {categories.map((cat) => {
+        const count = products.filter((p) => p.data.category === cat.data.slug).length;
+        return (
+          <article class="rounded-lg border border-border bg-surface p-6">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-mono text-xs text-brand">{cat.data.standardRange}</span>
+              <span class="rounded bg-surface-alt px-2 py-0.5 text-xs text-ink-muted">{count} SKUs</span>
+            </div>
+            <h2 class="mt-2 text-xl font-bold text-ink">
+              <a href={`/products/${cat.data.slug}/`} class="hover:text-brand">
+                {cat.data.title}
+              </a>
+            </h2>
+            <p class="mt-2 text-sm text-ink-muted">{cat.data.geoSummary}</p>
+            <p class="mt-3 text-xs font-medium text-ink">MOQ: {cat.data.moqSummary}</p>
+            <div class="mt-5 flex items-center gap-4">
+              <a href={`/products/${cat.data.slug}/`} class="text-sm font-semibold text-brand hover:underline">
+                View Models &rarr;
+              </a>
+              <a href={`/contact/?product=${encodeURIComponent(cat.data.title)}`} data-rfq-cta class="text-sm font-medium text-ink-muted hover:text-ink">
+                Request Price List
+              </a>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+  </section>
+</SiteLayout>

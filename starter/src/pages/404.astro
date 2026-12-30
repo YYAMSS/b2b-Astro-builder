@@ -1,0 +1,29 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { fact } from '../lib/company';
+
+const brand = fact('company.brand_name');
+---
+
+<SiteLayout
+  title={`Page Not Found (404) | ${brand}`}
+  description="The requested page could not be found."
+  noindex={true}
+>
+  <section class="mx-auto max-w-3xl px-4 py-20 text-center sm:px-6 space-y-5">
+    <p class="font-mono text-xs uppercase tracking-wider text-brand">HTTP 404</p>
+    <h1 class="text-3xl font-bold text-ink sm:text-4xl">Page Not Found</h1>
+    <p class="text-sm text-ink-muted">
+      The product or guide URL you requested may have moved or been discontinued. Explore our active catalog or contact
+      our sourcing team directly.
+    </p>
+    <div class="pt-3 flex justify-center gap-3">
+      <a href="/products/" class="rounded bg-brand px-5 py-2.5 text-sm font-semibold text-brand-contrast hover:bg-brand-hover">
+        Browse Products
+      </a>
+      <a href="/contact/" data-rfq-cta class="rounded border border-border bg-surface px-5 py-2.5 text-sm font-semibold text-ink hover:bg-surface-alt">
+        Contact Sourcing Team
+      </a>
+    </div>
+  </section>
+</SiteLayout>
