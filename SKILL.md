@@ -14,7 +14,7 @@ description: >-
 
 Build fast, zero-CMS B2B export websites and multilingual station clusters powered by **Astro + Tailwind CSS v4 + Cloudflare Workers Static Assets**, maintained directly by an AI Agent from repository truth sources.
 
-Default workflow experience: **Preview real static pages first → Confirm visual direction → Replace with verified business/product facts & media → Connect Cloudflare/Resend/R2/Tidio only when needed → Pass quality gates → Deploy & probe live**.
+Default workflow experience: **Benchmark real competitors & select visual direction (A/B/C) → Preview real static pages → Replace with verified business/product facts & media → Connect Cloudflare/Resend/R2/Tidio only when needed → Pass quality gates → Deploy & probe live**.
 
 ## Core Scope & Business Model
 
@@ -26,7 +26,7 @@ Default workflow experience: **Preview real static pages first → Confirm visua
 
 - Keyword & AI prompt-intent mapping, trading-company positioning, cluster & multilingual architecture: [01-planning-seo-geo.md](references/01-planning-seo-geo.md)
 - Fact ledger (`facts.json`), trading-company real media strategy, photorealistic prompt skeleton, R2 vs `local` media, `brief/` memory: [02-facts-and-media.md](references/02-facts-and-media.md)
-- 18-axis anti-clone design genome, Tailwind v4 semantic tokens, UI-ready copy slot budgets, visual audit: [03-design-genome.md](references/03-design-genome.md)
+- Competitor visual benchmarking, A/B/C aesthetic selection, 18-axis anti-clone design genome, Tailwind v4 semantic tokens, spacious flagship UI standards, copy slot budgets: [03-design-genome.md](references/03-design-genome.md)
 - Worker `/api/inquiry`, D1-first schema, drawing attachments (PDF/DWG/STEP), Resend notification, `/thank-you/` tracking, Tidio, GDPR Consent v2: [04-inquiry-and-compliance.md](references/04-inquiry-and-compliance.md)
 - On-demand Cloudflare/Resend/Tidio guided launch, `launch-state.yaml`, quality gate, `check-live.mjs`, post-launch GSC/Bing/SKU ops: [05-launch-and-ops.md](references/05-launch-and-ops.md)
 
@@ -53,8 +53,11 @@ Ask 2–3 high-impact questions (niche/products, target buyer & countries/langua
 ### 2. SEO + GEO Planning & Route Matrix
 Map Google commercial keywords AND AI prompt intents (ChatGPT/Perplexity/Gemini) to target pages per [01-planning-seo-geo.md](references/01-planning-seo-geo.md). Define trading-company trust pages (`/sourcing-capabilities/`, `/quality-inspection/`) plus high-citation GEO pages (selection guides, A vs B comparisons, spec tables, FAQs). Enforce UI-ready copy slot budgets.
 
-### 3. Design Genome & Starter Scaffolding
-Run `node <skill>/scripts/generate-design-genome.mjs` with `--domain`, `--niche`, `--history`, and `--out .site-brief/design-genome.json`. Copy `<skill>/starter/` into a clean project folder named from the brand/niche slug (e.g. `apex-fasteners-de`). Apply genome tokens to `src/styles/global.css` (`@theme`) and arrange home/category/product sections matching the genome rhythm. Start local preview automatically (`npm run dev`) so the user inspects real pages immediately.
+### 3. Competitor Visual Benchmarking, Direction Selection & Design Genome
+Before styling any site (or when upgrading an existing site's look & feel), follow [03-design-genome.md](references/03-design-genome.md) §1:
+1. Search **2–3 direct OEM/B2B competitors** plus **2–3 overseas flagship brands** in the same niche to analyze their hero framing, homepage visual pacing, color restraint, typography, and whitespace.
+2. Summarize the benchmark takeaways concisely and present **3 distinct visual direction options (A / B / C)** — covering atmosphere, color tokens, hero style, and whether to generate a matching wide editorial hero visual — so the owner chooses their preferred look *before* full UI coding.
+3. Run `node <skill>/scripts/generate-design-genome.mjs` with `--domain`, `--niche`, `--history`, and `--out .site-brief/design-genome.json`, then harmonize the genome tokens with the owner's selected direction (preserving ≥ 3 structural-axis differences from prior cluster sites). Copy `<skill>/starter/` into a clean project folder named from the brand/niche slug, apply semantic tokens to `src/styles/global.css` (`@theme`), load intentional display/body Web fonts, build spacious visual-first layouts, record the direction in `DESIGN.md` & `brief/requirements.md`, and start local preview automatically (`npm run dev` / `npm run preview`).
 
 ### 4. Real Content, Media & `brief/` Memory
 Once the visual direction is confirmed, collect real product specs/CSVs (`templates/intake/`) and real sample/packaging/QC photos. Follow [02-facts-and-media.md](references/02-facts-and-media.md) for any photorealistic scene illustrations (always labeled clearly when needed, never faking actual SKUs or workshops). Export verified facts via `node <skill>/scripts/check-facts.mjs` to `src/data/company.json`, and persist style/copy/image rules in `brief/`.

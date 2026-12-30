@@ -1,8 +1,35 @@
-# 03 · 18-Axis Anti-Clone Design Genome & Visual System
+# 03 · Competitor Visual Benchmarking, 18-Axis Design Genome & Visual System
 
-Prevent multi-site clusters from looking like reskinned copies of the same template while maintaining restrained, credible B2B export aesthetics.
+Ensure every B2B export site feels spacious, credible, and flagship-grade — never cramped or generic SaaS-admin-like — while preventing multi-site clusters from looking like reskinned clones.
 
-## 1. Anti-Clone Engine for Station Clusters
+## 1. Competitor Visual Benchmarking & A/B/C Direction Selection (Before Coding UI)
+
+Never jump straight into styling a site blind. Before building the UI (or whenever the owner says a draft feels cramped or "not grand enough"), run a fast **2-tier visual benchmark** and let the owner pick the aesthetic direction first:
+
+### Step 1A: Two-Tier Niche Benchmark Research
+Use web search to inspect two complementary reference groups in the site's exact niche:
+1. **Direct B2B / OEM Competitors (2–3 sites)**: See how leading export suppliers structure OEM capabilities, product lines, QC/testing proof, and RFQ conversion.
+2. **Overseas Flagship Brands (2–3 sites)**: Inspect top European/US/AU category leaders (e.g. ORTLIEB / YETI / ARB for outdoor gear, or equivalent leaders in the target niche) to study **why their pages feel grand, calm, and comfortable**: hero scale, negative space, photography framing, color restraint, and typography hierarchy.
+
+Summarize findings in a short comparison table covering **Hero Composition**, **Section Pacing**, **Visual Tone & Color Restraint**, and **Imagery Style**.
+
+### Step 1B: Present 3 Distinct Visual Direction Options (A / B / C)
+Give the owner **3 concrete, contrasting options** (clearly recommending one) before implementing styles:
+- **Option A — Modern Industrial Editorial**: Warm mineral off-white + deep slate charcoal + restrained industrial accent; balanced technical precision and gallery breathing room.
+- **Option B — High-Contrast Flagship**: Bold dark full-bleed immersion + rugged neutral bands + high-impact safety/expedition accent for maximum visual punch.
+- **Option C — Minimalist European Showroom**: Pure crisp white (`#ffffff`) + whisper-soft gallery grey (`#f6f7f9`) + low-saturation deep navy/charcoal brand tone; lightest, calmest, easiest to read.
+
+Also ask whether to **generate a matching wide 16:9 full-bleed hero visual** tailored to the chosen option's lighting, color harmony, and left/right typography negative space. Record the owner's choice immediately in `DESIGN.md`, `brief/requirements.md`, and `brief/image-prompts.md`.
+
+### Step 1C: Flagship Spaciousness & Comfort Standards ("Grand & Airy" Baseline)
+Regardless of whether A, B, or C is chosen, enforce these structural polish rules so sites never look like cramped admin dashboards:
+- **Wide canvas & generous breathing room**: Use `max-w-7xl` (`1280px`) containers and generous vertical section padding (`py-20 lg:py-28`) with full-bleed hero and full-bleed contrast bands.
+- **Visual-first homepage pacing**: Open with a commanding full-bleed/architectural Hero + clean 4-metric trust strip, then showcase **core product lines with large frameless lookbook photography (`aspect-[16/10]`, subtle hover zoom) immediately in Section 2** — never bury product visuals below dense spec tables or walls of FAQ text.
+- **Eliminate "border-box cage" fatigue**: Avoid dark heavy borders (`border-slate-300`) around every card and table. Use whisper-soft hairline dividers (`border-border`), frameless gallery imagery, open editorial columns on dark bands, and clean horizontal-hairline spec tables.
+- **Collapsible Accordion FAQs**: Render homepage and product FAQs with clean `<details>` / `<summary>` hairline accordions (first item open by default, full `FAQPage` JSON-LD retained) so answers stay scannable without creating a dense text wall.
+- **Intentional Web Typography & Uncluttered Header**: Always load the paired display/body/mono Web fonts (e.g., `Plus Jakarta Sans` + `Inter` + `JetBrains Mono`, with clean CJK fallback for review mirrors) so headings never fall back to plain system UI fonts. Keep the header light and single-focus; if an internal review mirror bar (e.g. `/zh/` `noindex`) is active, render it as an unobtrusive **floating bottom-right glass capsule** instead of stacking a third banner above the navbar.
+
+## 2. Anti-Clone Engine for Station Clusters
 
 Before styling any new site, generate `.site-brief/design-genome.json`:
 
@@ -40,7 +67,7 @@ node <skill>/scripts/generate-design-genome.mjs \
 17. `imageBadgePolicy`: `none` | `figure-caption` | `spec-tag`
 18. `cardModel`: `hairline-grid` | `frameless-plate` | `spec-row-table`
 
-## 2. Tailwind CSS v4 Semantic Token Contract
+## 3. Tailwind CSS v4 Semantic Token Contract
 
 Maintain all colors, typography, radii, and spacing in `src/styles/global.css` using Tailwind v4 `@theme` + CSS custom properties. Never scatter raw hex values or arbitrary colors (`bg-blue-600`, `#123456`) across page components.
 
@@ -53,7 +80,7 @@ Required semantic roles:
 
 Record design rationale in `DESIGN.md` (referring to CSS token roles — never duplicating raw hex tables across multiple files).
 
-## 3. UI-Ready Copy Slot Budgets (Anti-Wall-of-Text)
+## 4. UI-Ready Copy Slot Budgets (Anti-Wall-of-Text)
 
 Verbose brochure copy breaks typography and lowers B2B scannability. Tighten copy before coding:
 - **Hero H1**: ≤ 8–10 English words (clear product/sourcing identity, not vague slogans).
@@ -64,7 +91,7 @@ Verbose brochure copy breaks typography and lowers B2B scannability. Tighten cop
 - **No adjacent repetition**: Never repeat the same 3 metrics in consecutive bands or duplicate email/phone blocks 3 times on the Contact page.
 - **Tabular numbers**: Apply `tabular-nums` (`font-variant-numeric: tabular-nums`) to all spec tables, MOQ tiers, and dimension columns.
 
-## 4. Aesthetic Redlines & Visual Review
+## 5. Aesthetic Redlines & Visual Review
 
 Build and preview the **3 flagship pages first** (`/` Home, `/products/<category>/` Category, `/products/<category>/<slug>/` Product Detail):
 1. Start local preview automatically (`npm run dev` or `npm run preview`) and share the URL.
