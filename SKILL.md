@@ -24,11 +24,11 @@ Default workflow experience: **Benchmark real competitors & select visual direct
 
 ## Reference Routing (Load Only What This Phase Needs)
 
-- Keyword & AI prompt-intent mapping, trading-company positioning, cluster & multilingual architecture: [01-planning-seo-geo.md](references/01-planning-seo-geo.md)
-- Fact ledger (`facts.json`), trading-company real media strategy, photorealistic prompt skeleton, R2 vs `local` media, `brief/` memory: [02-facts-and-media.md](references/02-facts-and-media.md)
-- Competitor visual benchmarking, A/B/C aesthetic selection, 18-axis anti-clone design genome, Tailwind v4 semantic tokens, spacious flagship UI standards, copy slot budgets: [03-design-genome.md](references/03-design-genome.md)
-- Worker `/api/inquiry`, D1-first schema, drawing attachments (PDF/DWG/STEP), Resend notification, `/thank-you/` tracking, Tidio, GDPR Consent v2: [04-inquiry-and-compliance.md](references/04-inquiry-and-compliance.md)
-- On-demand Cloudflare/Resend/Tidio guided launch, `launch-state.yaml`, quality gate, `check-live.mjs`, post-launch GSC/Bing/SKU ops: [05-launch-and-ops.md](references/05-launch-and-ops.md)
+- Keyword & AI prompt-intent mapping, trading-company positioning, hybrid flat-core + standalone-tool IA, dual-dimension solutions, 1:1 review mirror & multilingual parity: [01-planning-seo-geo.md](references/01-planning-seo-geo.md)
+- Fact ledger (`facts.json`), origin-granularity discipline, trading-company real media strategy, photorealistic prompt skeleton, R2 vs `local` media, `brief/` memory: [02-facts-and-media.md](references/02-facts-and-media.md)
+- Competitor visual benchmarking, A/B/C aesthetic selection, 18-axis anti-clone design genome, single-layer 6-item header, mega-dropdown & footer standards, no-wrap UI guardrails: [03-design-genome.md](references/03-design-genome.md)
+- Worker `/api/inquiry`, 5-intent guided RFQ selector, D1-first schema, drawing attachments (PDF/DWG/STEP), Resend notification, `/thank-you/` tracking, Tidio, GDPR Consent v2: [04-inquiry-and-compliance.md](references/04-inquiry-and-compliance.md)
+- On-demand Cloudflare/Resend/Tidio guided launch, `launch-state.yaml`, quality gate (`check:i18n` + `validate-static-site`), URL-map audit (`export-url-map.mjs`), `check-live.mjs`, post-launch ops: [05-launch-and-ops.md](references/05-launch-and-ops.md)
 
 ## Non-Negotiable Architecture Guardrails
 
@@ -41,9 +41,10 @@ Default workflow experience: **Benchmark real competitors & select visual direct
 7. **Pre-launch indexing kill-switch**: Keep `allowIndexing: false` in `site.config.mjs` (so `robots.txt` outputs `Disallow: /`) until real content is verified and the user explicitly approves public launch.
 8. **Persistent site memory**: Every generated site keeps `brief/requirements.md`, `brief/image-prompts.md`, `AGENTS.md`, and `CLAUDE.md`. Read `brief/` before every maintenance edit and record durable preferences.
 9. **Secrets stay out of code & chat**: Never commit Resend, Turnstile, or Cloudflare tokens to Git or client bundles.
-10. **Quality gate blocks deployment**: `npm run quality` (`astro check → build → check-facts → validate-static-site`) must exit `0` before any Cloudflare deploy.
+10. **Quality gate blocks deployment**: `npm run quality` (`astro check → check-facts → optional check-i18n-parity → build → validate-static-site`) must exit `0` before any Cloudflare deploy.
 11. **Media mode is explicit**: Default `local` (`src/assets/` + Astro WebP optimization); switch cleanly to `r2` (custom media domain, never `r2.dev`) when sharing assets across cluster sites or hosting large PDFs/videos.
 12. **Consent & chat boundaries**: When GA4/GTM/Ads IDs are enabled, GDPR Cookie Consent Mode v2 initializes all 4 Google consent signals to `denied`. Tidio is optional and never replaces D1 form persistence.
+13. **Optional 1:1 internal review mirror**: When the site owner reviews copy in Chinese (or another non-target language), serve `/zh/` via the exact same shared views and synchronized copy registries with `<meta name="robots" content="noindex, nofollow" />`, excluded from `sitemap.xml` & `hreflang`, and enforced by `scripts/check-i18n-parity.mjs`.
 
 ## Standard Workflow
 

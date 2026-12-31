@@ -22,6 +22,12 @@ Browser Form (multipart/form-data + Turnstile token + hidden source_page & UTM)
 - **Idempotency**: Generate a client `submission_key` per form session (UUID). D1 enforces `UNIQUE(submission_key)` so double-clicks never create duplicate inquiries; pass `Idempotency-Key: <inquiryId>` to Resend.
 - **Multi-site D1 strategy**: Either create one D1 per site (cleanest isolation; watch Cloudflare free-plan D1 DB count limits) OR share one D1 across a brand cluster using the built-in `site_id` column in `schema.sql`.
 
+### 5-Intent Guided RFQ Selector (Recommended Conversion UX)
+To help overseas buyers state clearly what they want on first contact, lead the `/contact/` RFQ form with an interactive pill radio selector:
+- Typical 5 B2B intents: `oem_quote` (OEM / Private-Label Quote), `sample_request` (Order Sample Kit), `mixed_wholesale` (Mixed-SKU Trial / Consolidation), `catalog_compliance` (Request Catalog & Compliance Dossier), `tech_pack` (Upload Tech Pack / Logo Artwork).
+- Dynamically update a concise guidance prompt below the pills explaining what details speed up a 24h reply for that intent.
+- Support URL pre-selection (`?intent=oem_quote&line=L1&product=...`) so CTAs from product cards, tools, and footer land directly on the matching intent, and persist `inquiry_intent` in D1 (`message` metadata or dedicated column) and the Resend email notification.
+
 ### Drawing & Spec File Attachments (Built-In)
 - Form uses `enctype="multipart/form-data"` with `<input type="file" name="attachments" multiple>`.
 - **Strict extension allowlist**: `.pdf`, `.dwg`, `.dxf`, `.step`, `.stp`, `.igs`, `.iges`, `.stl`, `.x_t`, `.zip`, `.xlsx`, `.xls`, `.csv`, `.docx`, `.doc`, `.png`, `.jpg`, `.jpeg`, `.webp`. Never accept `.html`, `.svg`, `.js`, `.exe`, `.sh`.

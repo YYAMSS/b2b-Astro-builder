@@ -27,7 +27,13 @@ Regardless of whether A, B, or C is chosen, enforce these structural polish rule
 - **Visual-first homepage pacing**: Open with a commanding full-bleed/architectural Hero + clean 4-metric trust strip, then showcase **core product lines with large frameless lookbook photography (`aspect-[16/10]`, subtle hover zoom) immediately in Section 2** — never bury product visuals below dense spec tables or walls of FAQ text.
 - **Eliminate "border-box cage" fatigue**: Avoid dark heavy borders (`border-slate-300`) around every card and table. Use whisper-soft hairline dividers (`border-border`), frameless gallery imagery, open editorial columns on dark bands, and clean horizontal-hairline spec tables.
 - **Collapsible Accordion FAQs**: Render homepage and product FAQs with clean `<details>` / `<summary>` hairline accordions (first item open by default, full `FAQPage` JSON-LD retained) so answers stay scannable without creating a dense text wall.
-- **Intentional Web Typography & Uncluttered Header**: Always load the paired display/body/mono Web fonts (e.g., `Plus Jakarta Sans` + `Inter` + `JetBrains Mono`, with clean CJK fallback for review mirrors) so headings never fall back to plain system UI fonts. Keep the header light and single-focus; if an internal review mirror bar (e.g. `/zh/` `noindex`) is active, render it as an unobtrusive **floating bottom-right glass capsule** instead of stacking a third banner above the navbar.
+- **Intentional Web Typography & Single-Layer Uncluttered Header**: Always load the paired display/body/mono Web fonts (e.g., `Plus Jakarta Sans` + `Inter` + `JetBrains Mono`, with clean CJK fallback for review mirrors) so headings never fall back to plain system UI fonts. Keep the header **strictly single-layer** — eliminate stacked top utility strips and duplicate header emails (weave concise export credentials such as `Incoterms | Compliance Ready` into the Homepage Hero's bottom hairline bar instead). If an internal review mirror bar (e.g. `/zh/` `noindex`) is active, render it as an unobtrusive **floating bottom-right glass capsule** instead of stacking a banner above the navbar.
+- **Mega-Dropdown Hierarchy & Anti-Bloat Cap**:
+  - Put parent hub links (e.g. `All 22 OEM Models`, `All Buyer & Channel Solutions →`) in a quiet bottom hairline footer bar inside the dropdown — never repeat the parent page as a full-size card alongside its L2 children.
+  - On 2-column mega dropdowns (e.g. `Solutions ▾` split into Left = Top 4 Buyer Personas and Right = Top 4 Regional Export Programs), make column headings visibly larger and stronger than child items (e.g. `16px` bold brand color + `2px` underline vs `14px` child items) and **permanently cap dropdowns at Top 4 + Top 4** so future expansion lives inside the `/solutions/` hub without ever bloating the top menu.
+- **Asymmetric Flagship Footer & Floating Capsule Clearance**:
+  - Favor a golden-ratio **Left Brand + Direct B2B Desk Anchor (`4 cols`) + Right 3 Symmetrical Link Columns (`8 cols`, 4–6 crisp non-wrapping labels each: `Products`, `Solutions`, `OEM & Company`)** layout. Place `About` cleanly in `OEM & Company` (and on `/contact/` below the RFQ form) rather than cramming it into technical `OEM & QC` dropdowns.
+  - Whenever a fixed bottom-right internal review capsule is rendered (e.g. `/zh/`), add extra bottom padding (`pb-20 sm:pb-16`) to the footer copyright bar so legal links (`Privacy Policy`, `Terms`) are never overlapped.
 
 ## 2. Anti-Clone Engine for Station Clusters
 
@@ -98,6 +104,7 @@ Build and preview the **3 flagship pages first** (`/` Home, `/products/<category
 2. Check desktop (`1440px`) and mobile (`390px`):
    - Primary CTA visible above the fold on both viewports.
    - Zero horizontal scroll (`scrollWidth <= innerWidth`), spec tables scroll smoothly inside responsive containers.
+   - **Cross-Locale No-Wrap Guardrail**: Apply `inline-flex shrink-0 items-center justify-center whitespace-nowrap` on every pill button, filter pill, and card action link, and `whitespace-nowrap` on all table `<th>` headers so short CJK/EN/DE labels never awkwardly wrap onto 2 lines (e.g. `"询\n价"` or `"进入\nL1"`).
    - No neon gradients, glassmorphism cards, floating orbs, or identical rounded-card walls repeated back-to-back.
    - Every section passes the **B2B existence test**: helps buyer qualify fit, reduces quality/supply risk, provides verifiable proof, or advances the RFQ.
    - Removing the logo still makes it obvious what product niche this site supplies.

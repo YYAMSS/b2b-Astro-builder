@@ -21,6 +21,7 @@ Pages and components read company facts **only** from `src/data/company.json`. N
 ### Trading-Company Fact Discipline
 - Label partner factory certifications explicitly as partner/product-level compliance (e.g., `"CE & RoHS test reports available from audited partner manufacturers"`), never `"Our ISO-certified factory"`.
 - Store `verified_at` and `expires_at` on product test reports/certificates so quarterly checks catch expired partner certs.
+- **Origin Granularity Sanitization (Recommended Default for `trading`)**: Retain country-level and industrial-belt positioning (e.g., `"China · Audited RF-Welding & Heavy-Duty Cut-and-Sew Production Belts"`), while **omitting specific Chinese province and city names** (e.g., Quanzhou, Yiwu, Ningbo, Shenzhen, Xi'an) across public copy, `facts.json`, `llms.txt`, and guides so wholesale buyers cannot easily bypass the sourcing partner via city-level factory directories. Expose specific cities/provinces only when `business_model: "factory"` or explicitly requested by the owner.
 
 ## 2. Trading-Company Real Media Strategy
 
@@ -81,4 +82,4 @@ Because cluster sites are maintained long-term by AI Agents without a CMS, every
 - `brief/image-prompts.md`: Unified visual tone, avoid list, per-image prompt/source log, and iterative image feedback.
 - `AGENTS.md` and `CLAUDE.md` at the site root instruct any future Agent session to read `brief/` **before** making edits.
 
-**Update Rule:** Whenever the owner gives a reusable preference ("always put MOQ above the fold", "no warm yellow tones", "never show people in product photos"), immediately append it to `brief/requirements.md` or `brief/image-prompts.md` and confirm it has been saved.
+**Update Rule:** Whenever the owner gives a reusable preference ("always put MOQ above the fold", "no warm yellow tones", "never show people in product photos", or an opt-in git preference such as "auto-commit and push to `origin main` after every verified edit"), immediately append it to `brief/requirements.md` or `brief/image-prompts.md` and confirm it has been saved. Never auto-push unprompted unless the owner explicitly records that workflow rule for the project.

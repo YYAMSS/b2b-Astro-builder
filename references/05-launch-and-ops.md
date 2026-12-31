@@ -32,9 +32,17 @@ npm run quality
 Pipeline order (must fail fast with non-zero exit code on any error):
 1. `npm run check` (`astro check` TypeScript/Astro validation)
 2. `npm run check:facts` (verify `.site-brief/facts.json` & sync `src/data/company.json`)
-3. `npm run build` (clean `dist/` + build complete static HTML, `sitemap.xml`, `robots.txt`, `llms.txt`, `llms-full.txt`)
-4. `npm run validate:static` (run `validate-static-site.mjs` covering HTML/SEO/canonical/sitemap, conditional base pages, CJK/placeholder/email/http/`#` hygiene, trading-company honesty check, Tidio loader check, export DOM contract)
-5. Optional enhanced pass (when Playwright is available): mobile/desktop screenshots (`1440×900`, `390×844`), overflow check, broken-image check, Lighthouse mobile audit.
+3. `npm run check:i18n` *(when multilingual / 1:1 review mirror is enabled)* — run `scripts/check-i18n-parity.mjs` to guarantee 1-to-1 structural & translation parity across all collections and UI copy registries
+4. `npm run build` (clean `dist/` + build complete static HTML, `sitemap.xml`, `robots.txt`, `llms.txt`, `llms-full.txt`)
+5. `npm run validate:static` (run `validate-static-site.mjs` covering HTML/SEO/canonical/sitemap, conditional base pages, CJK/placeholder/email/http/`#` hygiene, trading-company honesty check, Tidio loader check, export DOM contract)
+6. Optional enhanced pass (when Playwright is available): mobile/desktop screenshots (`1440×900`, `390×844`), overflow check, broken-image check, Lighthouse mobile audit.
+
+### URL Hierarchy, Anchor & Media Audit Utility (`export-url-map.mjs`)
+After major navigation, IA, or content expansions, run the read-only `dist/` scanner to inspect every built URL, incoming anchor texts, clickable image links, and rendered image assets:
+```bash
+node <skill>/scripts/export-url-map.mjs dist --out .site-brief/url-map.json --markdown .site-brief/url-map.md
+```
+Use the output to verify click hierarchy, confirm zero orphan routes, spot unintended anchor reuse across locales, and track which product pages still share placeholder category plates pending real shoots.
 
 **Local Cloudflare Runtime Smoke Test (Before First Production Deploy):**
 Test with `npx wrangler dev` (using `.dev.vars`, git-ignored) rather than relying only on `astro dev`:
